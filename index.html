@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket Generator</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./conference-ticket-generator-main/assets/images/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="ticket-main">
+        <div class="ticket-cod">
+          <img
+            class="ticket-img"
+            src="./conference-ticket-generator-main/assets/images/logo-mark.svg"
+            alt=""
+          />
+          <h6>Coding Conf</h6>
+        </div>
+        <div class="ticket-spot">
+          <p class="ticket-text-code">
+            Your Journey to Coding Conf 2026 Starts Here!
+          </p>
+        </div>
+        <div class="ticket-start">
+          <p class="ticket-year">
+            Secure your spot at next year's biggest coding conference.
+          </p>
+        </div>
+      </div>
+
+      <form id="ticketForm">
+        <div class="ticket-upload-page">
+          <div class="ticket-avatar">
+            <p class="ticket-upload">Upload Avatar</p>
+            <div class="ticket-drag" id="dropzone">
+              <img
+                class="ticket-upload-svg"
+                src="./conference-ticket-generator-main/assets/images/icon-upload.svg"
+                alt=""
+              />
+              <p class="ticket-drop">Drag and drop or click to upload</p>
+            </div>
+            <div class="ticket-info">
+              <img
+                class="ticket-icon-avg"
+                src="./conference-ticket-generator-main/assets/images/icon-info.svg"
+                alt=""
+              />
+              <p class="ticket-icon-text" id="avatar-error">
+                Upload your photo (JPG or PNG, max size: 500KB).
+              </p>
+            </div>
+          </div>
+
+          <div class="ticket-form">
+            <label class="ticket-name" for="fullName">Full Name</label>
+            <input
+              class="ticket-input"
+              type="text"
+              id="fullName"
+              placeholder="Jonatan Kristof"
+            />
+            <p class="error-msg" id="name-error"></p>
+          </div>
+
+          <div class="ticket-form">
+            <label class="ticket-name" for="emailAddress">Email Address</label>
+            <input
+              class="ticket-input"
+              type="email"
+              id="emailAddress"
+              placeholder="example@email.com"
+            />
+            <p class="error-msg" id="email-error"></p>
+          </div>
+
+          <div class="ticket-form">
+            <label class="ticket-name" for="githubUsername"
+              >GitHub Username</label
+            >
+            <input
+              class="ticket-input"
+              type="text"
+              id="githubUsername"
+              placeholder="@yourusername"
+            />
+            <p class="error-msg" id="github-error"></p>
+          </div>
+          <button type="submit" class="ticket-generate-button">
+            Generate My Ticket
+          </button>
+        </div>
+      </form>
+
+      <div class="ticket-page" style="display: none">
+        <div class="ticket-spot">
+          <p class="ticket-text-code-1">
+            Congrats, <span class="ticket-span" id="display-name"></span>! Your
+            ticket is ready.
+          </p>
+          <p class="ticket-mail">
+            We've emailed your ticket to
+            <span class="ticket-span-1" id="display-email"></span> and will send
+            updates in the run up to the event.
+          </p>
+        </div>
+
+        <div class="ticket-card">
+          <div class="ticket-date">
+            <div class="ticket-logo-img">
+              <img
+                class="ticket-logo"
+                src="./conference-ticket-generator-main/assets/images/logo-mark.svg"
+                alt=""
+              />
+            </div>
+            <div class="ticket-detail">
+              <p class="ticket-coding">Coding Conf</p>
+              <p class="ticket-location">Jan 31, 2025/ Austin, TX</p>
+            </div>
+          </div>
+
+          <div class="ticket-Kris">
+            <div class="ticket-Jon-img">
+              <img
+                class="ticket-joh"
+                id="ticket-avatar-img"
+                src="./conference-ticket-generator-main/assets/images/image-avatar.jpg"
+                alt=""
+              />
+            </div>
+            <div class="ticket-git">
+              <p class="ticket-name" id="card-name"></p>
+              <div class="ticket-git-name">
+                <img
+                  class="ticket-github-img"
+                  src="./conference-ticket-generator-main/assets/images/icon-github.svg"
+                  alt=""
+                />
+                <p class="ticket-username" id="card-github"></p>
+              </div>
+            </div>
+          </div>
+          <div class="ticket-code">
+            <p class="ticket-code-text">#01609</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>

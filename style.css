@@ -1,0 +1,319 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Inconsolata";
+}
+
+:root {
+  --Neutral-0: hsl(0, 0%, 100%);
+  --Neutral-300: hsl(252, 6%, 83%);
+  --Neutral-500: hsl(245, 15%, 58%);
+  --Neutral-700: hsl(245, 19%, 35%);
+  --Neutral-900: hsl(248, 70%, 10%);
+  --Orange500: hsl(7, 88%, 67%);
+  --Orange-700: hsl(7, 71%, 60%);
+
+  --Gradient: hsl(7, 86%, 67%);
+  --Gradient1: hsl(0, 0%, 100%);
+}
+
+@font-face {
+  font-family: "Inconsolata";
+  src: url(./conference-ticket-generator-main/assets/fonts/static/Inconsolata-Medium.ttf);
+}
+
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  margin-inline: auto;
+
+  background-image:
+    url(./conference-ticket-generator-main/assets/images/pattern-squiggly-line-bottom.svg),
+    url(./conference-ticket-generator-main/assets/images/pattern-squiggly-line-top.svg),
+    url(./conference-ticket-generator-main/assets/images/background-mobile.png);
+  background-size: 65%, 65%, cover;
+  background-repeat: no-repeat;
+  background-position:
+    bottom left,
+    120% 0%,
+    bottom right;
+  color: var(--Neutral-0);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  /* padding: 0.2rem; */
+  width: 90%;
+  margin-inline: auto;
+}
+.ticket-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.ticket-cod {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 1rem;
+}
+.ticket-img {
+  width: 20px;
+}
+h6 {
+  font-size: 22px;
+}
+.ticket-spot .ticket-text-code {
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+}
+.ticket-start .ticket-year {
+  font-weight: 300;
+  color: var(--Neutral-300);
+  text-align: center;
+  font-size: 18px;
+}
+.ticket-avatar {
+  display: flex;
+  flex-direction: column;
+}
+.ticket-upload {
+  font-size: 17px;
+  color: var(--Neutral-300);
+  padding-bottom: 0.7em;
+}
+.ticket-drag {
+  background-color: var(--Neutral-900);
+  padding-inline: 1rem;
+  padding-block: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  border-radius: 0.7rem;
+  border-style: dashed;
+  max-width: 400px;
+  width: 100%;
+  cursor: pointer;
+}
+.ticket-drag:hover,
+.ticket-input:hover {
+  background-color: var(--Neutral-700);
+}
+.ticket-input:focus .ticket-input textarea:focus {
+  background-color: var(--Neutral-900);
+}
+.ticket-upload-svg {
+  background-color: var(--Neutral-700);
+  padding: 0.5rem;
+  border-radius: 0.7em;
+  border: solid 0.1em var(--Orange-700);
+}
+.ticket-drop {
+  color: var(--Neutral-300);
+  font-size: 17px;
+}
+.ticket-info {
+  display: flex;
+  gap: 0.7em;
+  padding-top: 0.9em;
+}
+.ticket-icon-text {
+  font-size: 13px;
+  color: var(--Neutral-300);
+}
+#avatar-error {
+  transition: color 0.3s ease;
+}
+.ticket-upload-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  /* align-items: center; */
+}
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.7em;
+}
+.ticket-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+}
+.ticket-name {
+  font-size: 18px;
+  color: var(--Neutral-300);
+}
+.ticket-input {
+  background-color: var(--Neutral-900);
+  /* background-image: linear-gradient(to top right, black, white); */
+  background-image: linear-gradient(
+    to top right,
+    var(--Neutral-900, --Neutral-500)
+  );
+  padding: 1rem;
+  border-radius: 1em;
+  border: solid 0.1em var(--Neutral-0);
+  cursor: pointer;
+  color: var(--Neutral-0);
+  font-size: 16px;
+  width: 100%;
+}
+.input-error {
+  border-color: var(--Orange-700) !important;
+}
+
+.error-message {
+  color: var(--Orange-700);
+  font-size: 12px;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ticket-generate-button {
+  background-color: var(--Orange500);
+  padding: 0.7rem;
+  border-radius: 0.9em;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ticket-page {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  /* align-items: center; */
+}
+.ticket-spot {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ticket-text-code-1 {
+  font-size: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+.ticket-span {
+  color: linear-gradient((var(--Gradient, var(--Gradient1))));
+}
+.ticket-mail {
+  color: var(--Neutral-300);
+  text-align: center;
+}
+.ticket-span-1 {
+  color: var(--Gradient);
+}
+.ticket-card {
+  background-image: url(./conference-ticket-generator-main/assets/images/pattern-ticket.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 1rem;
+}
+.ticket-date {
+  display: flex;
+  gap: 0.73rem;
+}
+.ticket-logo-img .ticket-logo {
+  width: 30px;
+}
+.ticket-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+.ticket-coding {
+  font-weight: 600;
+  color: var(--Neutral-0);
+}
+.ticket-location {
+  font-size: 11px;
+  color: var(--Neutral-300);
+}
+.ticket-Kris {
+  display: flex;
+  gap: 0.73rem;
+  align-items: center;
+}
+.ticket-Jon-img .ticket-joh {
+  width: 30px;
+  border-radius: 0.37rem;
+}
+.ticket-git {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+.ticket-name {
+  color: var(--Neutral-0);
+  font-size: 14px;
+}
+.ticket-git-name {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.ticket-git-name .ticket-github-img {
+  width: 16px;
+}
+.ticket-username {
+  font-size: 12px;
+  color: var(--Neutral-300);
+}
+.ticket-code {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.ticket-code-text {
+  font-size: 14px;
+  text-align: right;
+  color: var(--Gradient);
+}
+
+@media screen and (min-width: 768px) {
+  body {
+    background-image:
+      url(./conference-ticket-generator-main/assets/images/pattern-squiggly-line-bottom.svg),
+      url(./conference-ticket-generator-main/assets/images/pattern-squiggly-line-top.svg),
+      url(./conference-ticket-generator-main/assets/images/background-desktop.png);
+    /* background-size: cover; */
+  }
+  /* form {
+    background-color: bisque;
+  } */
+  main {
+    max-width: 500px;
+  }
+  .ticket-spot .ticket-text-code {
+    font-size: 30px;
+  }
+}
